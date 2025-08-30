@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samira Travel – Layanan Umroh & Haji Resmi, Nyaman, Aman</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+    <style>
+        :root {
+            --primary-blue: #1E3A8A;
+            --secondary-blue: #2563EB;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            background: url('./assets/image/header-2.jpg') no-repeat center top/cover;
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        /* Overlay full agar teks selalu terbaca */
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom,
+                    rgba(0, 0, 0, 0.7) 0%,
+                    rgba(0, 0, 0, 0.3) 40%,
+                    rgba(0, 0, 0, 0.2) 70%,
+                    rgba(0, 0, 0, 0.6) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 20px;
+            color: #fff;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
+            border-radius: 12px;
+        }
+
+        .hero h1 {
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            font-weight: 700;
+        }
+
+        .hero h3 {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #f8fafc;
+        }
+
+        .wa-btn {
+            background: #25D366;
+            color: white;
+            font-weight: bold;
+            padding: 12px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .wa-btn:hover {
+            background: #1ebe5b;
+        }
+
+        /* Card Style Global */
+        .custom-card {
+            border-radius: 16px;
+            overflow: hidden;
+            border: none;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+            transition: transform .3s;
+        }
+
+        .custom-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .custom-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Intro Promo */
+        .intro-card {
+            margin-top: -40px;
+            z-index: 5;
+            position: relative;
+        }
+
+        .intro-card .card {
+            border-radius: 20px;
+            border: none;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Story Section */
+        .story img {
+            max-width: 100%;
+            border-radius: 10px;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .story h2 {
+            font-weight: bold;
+            color: var(--primary-blue);
+        }
+
+        /* Kelebihan Section */
+        .kelebihan {
+            background: #f8fafc;
+            padding: 60px 20px;
+        }
+
+        .kelebihan .card {
+            border: none;
+            border-radius: 12px;
+            transition: transform .3s;
+        }
+
+        .kelebihan .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .kelebihan h3 {
+            color: var(--primary-blue);
+            font-weight: bold;
+        }
+
+        /* Dokumentasi Jamaah */
+        .dokumentasi {
+            background: var(--primary-blue);
+            color: white;
+            padding: 60px 20px;
+        }
+
+        .dokumentasi h3 {
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        /* Wave Effect */
+        .wave {
+            position: relative;
+            margin-top: -1px;
+        }
+
+        .wave svg {
+            display: block;
+            width: 100%;
+            height: 80px;
+        }
+
+        /* Perlengkapan */
+        .perlengkapan {
+            background: #f8fafc;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .perlengkapan h3 {
+            font-weight: bold;
+            color: var(--primary-blue);
+            margin-bottom: 30px;
+        }
+
+        .perlengkapan img {
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+            max-width: 400px;
+            width: 100%;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--secondary-blue);
+            color: white;
+            padding: 40px 0 20px 0;
+        }
+
+        footer h5 {
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        footer ul {
+            padding-left: 0;
+            list-style: none;
+        }
+
+        footer ul li {
+            margin-bottom: 6px;
+        }
+
+        /* Floating Buttons */
+        .floating-buttons {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 999;
+        }
+
+        .floating-buttons a,
+        .floating-buttons button {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-wa {
+            background: #25D366;
+        }
+
+        .btn-wa img {
+            width: 28px;
+            height: 28px;
+        }
+
+        .btn-top {
+            background: var(--primary-blue);
+            display: none;
+        }
+
+        .btn-top svg {
+            width: 24px;
+            height: 24px;
+            fill: white;
+        }
+
+        .features-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            text-align: left;
+        }
+
+        .features-list li {
+            display: flex;
+            align-items: flex-start;
+            /* icon di atas, teks bisa turun */
+            gap: 10px;
+            /* jarak icon dan teks */
+            margin-bottom: 10px;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .features-list .check {
+            flex-shrink: 0;
+            /* icon tetap di kiri, ga ketarik */
+            font-size: 1.2rem;
+            /* lebih besar biar jelas */
+        }
+
+        .dokumentasi img {
+            aspect-ratio: 16/9;
+            object-fit: cover;
+            width: 100%;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <p style="font-weight:500; letter-spacing:1px;">🌙 Layanan Umroh & Haji Terpercaya</p>
+            <h1>Samira Travel Umroh & Haji</h1>
+            <h3 style="font-weight:400;">PT Samira Ali Wisata – Memberikan Pelayanan Ibadah yang Nyaman dan Aman</h3>
+            <a href="https://api.whatsapp.com/send?phone=6285655702665&text=Assalamualaikum,%20saya%20ingin%20konsultasi%20paket%20umroh"
+                target="_blank" class="wa-btn">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" width="20">
+                Konsultasi via WhatsApp
+            </a>
+        </div>
+    </section>
+
+
+    <!-- Intro Promo -->
+    <div class="container intro-card">
+        <div class="card shadow p-4 text-center bg-white" style="border-radius: 20px;">
+            <h4 class="mb-3" style="color:var(--primary-blue); font-weight:700;">
+                🌟 Spesial Promo Awal Tahun 2026
+            </h4>
+            <p style="color:#444; font-size:1rem; margin-bottom:10px;">
+                Umroh mulai dari <strong>Rp 29,9 Juta</strong> – Nikmati kenyamanan hotel bintang 4, transportasi full
+                AC, dan pembimbing berpengalaman.
+            </p>
+            <p style="color:#444; font-size:0.95rem; margin-bottom:15px;">
+                🎁 Bonus eksklusif: Perlengkapan Umroh Lengkap + Manasik sebelum keberangkatan.
+            </p>
+            <p style="color:#E53E3E; font-weight:600; font-size:0.95rem; margin-bottom:20px;">
+                ⚠️ Promo berlaku hingga <strong>31 Januari 2026</strong> – Kuota terbatas!
+            </p>
+            <a href="https://wa.me/6285655702665?text=Assalamualaikum,%20saya%20ingin%20konsultasi%20paket%20umroh"
+                target="_blank" class="wa-btn" style="font-size:1rem;">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" width="20"
+                    style="margin-right:8px;">
+                Konsultasi & Daftar Sekarang
+            </a>
+        </div>
+    </div>
+
+
+    <!-- Tentang Kami Card Teks Saja -->
+    <section class="tentang-kami py-5" style="background:#f0f4ff;">
+        <div class="container d-flex justify-content-center">
+            <div class="card text-center shadow-lg p-5"
+                style="max-width:800px; border-radius:20px; background:#e0f0ff;">
+                <h3 style="color:var(--primary-blue); font-weight:700;">Welcome To Samira Travel</h3>
+                <p style="color:#333; line-height:1.6; margin-top:20px;">
+                    Samira Travel didirikan oleh <strong>Ust. Fauzi Wahyu Muntoro</strong> pada tahun
+                    <strong>2014</strong> dan mendapatkan legalitas resmi pada tahun <strong>2016</strong> dengan Izin
+                    Kemenag RI (PPIU D834/2016). Pada <strong>2024</strong>, legalitas diperpanjang dengan nomor PPIU
+                    <strong>16092100475620005</strong>.
+                </p>
+                <p style="margin-top:20px; font-weight:600; color:#2563EB;">
+                    Ust. Fauzi Wahyu Muntoro<br><span style="font-size:0.9rem; color:#666;">Direktur Utama Samira
+                        Travel</span>
+                </p>
+            </div>
+        </div>
+    </section>
+
+
+
+
+    <!-- Card Pembayaran -->
+    <div class="container ustadz-card mt-4">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card custom-card"><img src="./assets/image/samira-pembayaran.jpg"></div>
+            </div>
+            <div class="col-md-4">
+                <div class="card custom-card"><img src="./assets/image/samira-pembayaran-2.jpg"></div>
+            </div>
+            <div class="col-md-4">
+                <div class="card custom-card"><img src="./assets/image/samira-pembayaran-3.jpg"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Carousel Jamaah -->
+    <div id="jamaahCarousel" class="carousel slide mt-5 container" data-bs-ride="carousel" data-bs-interval="3000">
+        <div class="carousel-inner rounded shadow">
+            <div class="carousel-item active"><img src="./assets/image/samira-a.jpg" class="d-block w-100"></div>
+            <div class="carousel-item"><img src="./assets/image/samira-a-2.jpg" class="d-block w-100"></div>
+            <div class="carousel-item"><img src="./assets/image/samira-a-3.jpg" class="d-block w-100"></div>
+            <div class="carousel-item"><img src="./assets/image/samira-a-4.jpg" class="d-block w-100"></div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#jamaahCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#jamaahCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+
+    <!-- Story -->
+    <section class="story container my-5">
+        <div class="row align-items-center">
+            <div class="col-md-6 mb-3 mb-md-0">
+                <img src="./assets/image/samira-layanan.jpg" alt="Story">
+            </div>
+            <div class="col-md-6 text-center text-md-start">
+                <h2>🌙 Wujudkan Ibadah Umroh Impian Anda!</h2>
+                <p style="font-weight:600; font-size:1.1rem; margin-top:10px;">
+                    Nikmati perjalanan ibadah yang <span style="color:#2563EB;">nyaman, aman, & penuh berkah</span>.
+                </p>
+                <ul class="features-list">
+                    <li><span class="check">✅</span> Hotel bintang 4 dekat Masjidil Haram & Nabawi</li>
+                    <li><span class="check">✅</span> Transportasi nyaman full AC</li>
+                    <li><span class="check">✅</span> Bimbingan muthawwif berpengalaman</li>
+                    <li><span class="check">✅</span> Paket lengkap + Manasik sebelum keberangkatan</li>
+                </ul>
+                <p style="margin-top:15px; font-weight:600; color:#E53E3E;">
+                    Tempat terbatas! Pastikan keberangkatan Anda sekarang.
+                </p>
+                <a href="https://wa.me/6285655702665?text=Assalamualaikum,%20saya%20ingin%20konsultasi%20paket%20umroh"
+                    target="_blank" class="wa-btn" style="font-size:1rem; margin-top:10px;">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" width="20"
+                        style="margin-right:8px;">
+                    Konsultasi & Daftar Sekarang
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Promo Cards -->
+    <section class="container my-5">
+        <h3 class="text-center mb-4" style="color:var(--primary-blue); font-weight:700;">Layanan Unggulan Samira Travel
+        </h3>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card custom-card"><img src="./assets/image/samira-b.jpg"></div>
+            </div>
+            <div class="col-md-4">
+                <div class="card custom-card"><img src="./assets/image/samira-b-2.jpg"></div>
+            </div>
+            <div class="col-md-4">
+                <div class="card custom-card"><img src="./assets/image/samira-b-3.jpg"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kelebihan Travel -->
+    <section class="kelebihan">
+        <div class="container">
+            <h3 class="text-center">Mengapa Memilih Samira Travel?</h3>
+            <p class="text-center mb-5">
+                Bersama <strong>Samira Travel</strong>, perjalanan ibadah Anda tidak hanya sekadar perjalanan,
+                tetapi sebuah pengalaman spiritual yang <em>nyaman, aman, dan penuh berkah</em>.
+                Dengan legalitas resmi, fasilitas terbaik, dan pendamping berpengalaman,
+                kami siap mewujudkan <strong>umroh impian Anda</strong>.
+            </p>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card p-3 text-center bg-white">
+                        <img src="https://img.icons8.com/color/96/approval.png" width="60" class="mx-auto mb-3">
+                        <h5>Legalitas Resmi</h5>
+                        <p>Terdaftar di Kementerian Agama RI dengan izin resmi penyelenggaraan perjalanan umroh.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card p-3 text-center bg-white">
+                        <img src="https://img.icons8.com/color/96/medal.png" width="60" class="mx-auto mb-3">
+                        <h5>Fasilitas Terjamin</h5>
+                        <p>Menginap di hotel dekat Masjidil Haram dan Nabawi dengan dukungan transportasi nyaman full
+                            AC.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card p-3 text-center bg-white">
+                        <img src="https://img.icons8.com/color/96/conference-call.png" width="60" class="mx-auto mb-3">
+                        <h5>Pendamping Berpengalaman</h5>
+                        <p>Dibimbing oleh muthawwif dan ustadz berpengalaman dalam mendampingi jamaah umroh.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Dokumentasi -->
+    <section class="dokumentasi">
+        <div class="container">
+            <h3 class="text-center mb-4">Dokumentasi Jamaah</h3>
+
+            <!-- Foto -->
+            <div class="row g-3 justify-content-center mb-3">
+                <!-- 2 foto atas -->
+                <div class="col-md-4 col-6">
+                    <img src="./assets/image/dokumentasi.jpg" class="img-fluid rounded shadow" alt="Dokumentasi 1">
+                </div>
+                <div class="col-md-4 col-6">
+                    <img src="./assets/image/dokumentasi-2.jpg" class="img-fluid rounded shadow" alt="Dokumentasi 2">
+                </div>
+
+                <!-- 1 foto bawah tengah -->
+                <div class="col-md-4 col-8">
+                    <img src="./assets/image/dokumentasi-3.jpg" class="img-fluid rounded shadow mx-auto d-block"
+                        alt="Dokumentasi 3">
+                </div>
+            </div>
+
+            <!-- Video -->
+            <div class="row g-3">
+                <div class="col-md-6 col-12">
+                    <video autoplay muted loop playsinline class="w-100 rounded shadow">
+                        <source src="./assets/video/dokumentasi.mp4" type="video/mp4">
+                        Browser kamu tidak mendukung video.
+                    </video>
+                </div>
+                <div class="col-md-6 col-12">
+                    <video autoplay muted loop playsinline class="w-100 rounded shadow">
+                        <source src="./assets/video/dokumentasi-2.mp4" type="video/mp4">
+                        Browser kamu tidak mendukung video.
+                    </video>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Perlengkapan Umroh -->
+    <section class="perlengkapan">
+        <div class="container">
+            <h3>Perlengkapan Umroh</h3>
+            <img src="./assets/image/samira-perlengkapan-umroh.jpg" alt="Perlengkapan Umroh">
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <!-- Info Perusahaan -->
+                <div class="col-md-6 mb-4">
+                    <h5>PT Samira Ali Wisata</h5>
+                    <p>Jl. Malaka Merah No.Raya, Pd. Kopi, Kec. Duren Sawit, Kota Jakarta Timur, DKI Jakarta 13460</p>
+                    <p>
+                        Email: <a href="mailto:info@samiratravel.com" class="text-white">info@samiratravel.com</a><br>
+                        Telepon/WA: <a href="https://wa.me/6285655702665" class="text-white">0856-5570-2665</a>
+                    </p>
+
+                    <!-- Embed Map -->
+                    <iframe
+                        src="https://www.google.com/maps?q=Jl.+Malaka+Merah+No.Raya,+Pd.+Kopi,+Duren+Sawit,+Jakarta+Timur,+Jakarta&output=embed"
+                        width="100%" height="200" style="border:0; border-radius:12px;" allowfullscreen loading="lazy">
+                    </iframe>
+
+                    <!-- Tombol Buka di Google Maps -->
+                    <p style="margin-top:10px;">
+                        📍 <a href="https://maps.app.goo.gl/cC5jVKZgxbtg2jbP6?g_st=awb" target="_blank"
+                            class="btn btn-light btn-sm" style="font-weight:600; color:#1E3A8A;">
+                            Buka di Google Maps
+                        </a>
+                    </p>
+                </div>
+
+
+                <!-- Rekening -->
+                <div class="col-md-6 mb-4">
+                    <h5>Transfer hanya ke Rekening Resmi PT Samira Ali Wisata ‼️</h5>
+                    <ul>
+                        <li><strong>BANK PERMATA SYARIAH</strong><br>
+                            IDR: 1810717676<br>
+                            USD: 1810827676<br>
+                            a.n PT SAMIRA ALI WISATA
+                        </li>
+                        <li><strong>BANK BSI SYARIAH</strong><br>
+                            IDR: 1976-07676-6<br>
+                            a.n PT SAMIRA ALI WISATA
+                        </li>
+                        <li><strong>BANK MANDIRI</strong><br>
+                            IDR: 1660031767676<br>
+                            USD: 1660064767676<br>
+                            a.n PT SAMIRA ALI WISATA
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="border-light">
+            <p class="text-center mb-0">&copy; 2025 PT Samira Ali Wisata. Seluruh Hak Cipta Dilindungi.</p>
+        </div>
+    </footer>
+
+    <!-- Floating Buttons -->
+    <div class="floating-buttons">
+        <a href="https://wa.me/6285655702665?text=Assalamualaikum,%20saya%20ingin%20konsultasi%20umroh" target="_blank"
+            class="btn-wa">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg">
+        </a>
+        <button class="btn-top" id="btnTop" onclick="scrollToTop()">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M12 4l-8 8h6v8h4v-8h6z" />
+            </svg>
+        </button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const btnTop = document.getElementById("btnTop");
+        window.onscroll = function () {
+            if (document.documentElement.scrollTop > 200) {
+                btnTop.style.display = "flex";
+            } else {
+                btnTop.style.display = "none";
+            }
+        };
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+
+</html>
